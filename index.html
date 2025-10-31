@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kickadam.se</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      text-align: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .frame {
+      display: none;
+      padding-top: 100px;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 40px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 14px 28px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #45a049;
+    }
+
+    img {
+      width: 300px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+    }
+
+    img:hover {
+      transform: scale(1.05);
+    }
+
+    .red-text {
+      color: red;
+      font-weight: bold;
+      font-size: 22px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Frame 1 -->
+  <div id="frame1" class="frame active">
+    <h1>Välkommen till Kickadam.se</h1>
+    <button id="goToFrame2">Hello Neighbor Fan Game</button>
+  </div>
+
+  <!-- Frame 2 -->
+  <div id="frame2" class="frame">
+    <h1>Hello Neighbor Fan Game</h1>
+    <img id="goToFrame3" src="https://via.placeholder.com/300x200.png?text=Click+to+Continue" alt="Fan Game">
+  </div>
+
+  <!-- Frame 3 -->
+  <div id="frame3" class="frame">
+    <h1>Install</h1>
+    <button id="goToFrame4">Install</button>
+  </div>
+
+  <!-- Frame 4 -->
+  <div id="frame4" class="frame">
+    <h1 class="red-text">The game is not out yet!</h1>
+  </div>
+
+  <script>
+    // Funktion för att byta frame
+    function showFrame(frameId) {
+      document.querySelectorAll('.frame').forEach(frame => {
+        frame.classList.remove('active');
+      });
+      document.getElementById(frameId).classList.add('active');
+    }
+
+    // Knapp-händelser
+    document.getElementById('goToFrame2').addEventListener('click', () => showFrame('frame2'));
+    document.getElementById('goToFrame3').addEventListener('click', () => showFrame('frame3'));
+    document.getElementById('goToFrame4').addEventListener('click', () => showFrame('frame4'));
+  </script>
+
+</body>
+</html>
